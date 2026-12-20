@@ -111,15 +111,19 @@ def local_checks():
 
     if Path(sys.prefix).resolve() == (ROOT / ".venv").resolve():
         checks["venv"] = Check("Project .venv", sys.version.split()[0], READY, "No action needed.")
+        requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        version = re.search(r"^edge-tts==(\S+)", requirements, re.MULTILINE)
+        if not version:
+            raise ValueError("Missing edge-tts version in requirements.txt")
         checks["edge_tts"] = inspect_version("EdgeTTS", edge_version,
-                                             "Install requirements.txt in .venv.", expected="7.4.2")
+                                             "Install requirements.txt in .venv.", expected=version.group(1))
     else:
         status = ATTENTION if (ROOT / ".venv").exists() else MISSING
         checks["venv"] = Check("Project .venv", "—", status, "Create or use .venv and rerun this check.")
         checks["edge_tts"] = Check("EdgeTTS", "—", UNKNOWN, "Run this check with .venv Python.")
 
     dependencies = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["dependencies"]
-    for package, label in (("hyperframes", "Hyperframes"), ("@github/copilot-sdk", "Copilot SDK")):
+    for package, label in (("hyperframes", "Hyperframes"), ("@github/copilot-sdk", "Copilot SDK"), ("gsap", "GSAP")):
         checks[package] = inspect_version(label, lambda: npm_version(package),
                                           "Review npm ci.", expected=dependencies[package])
     binary = "hyperframes.cmd" if os.name == "nt" else "hyperframes"
@@ -156,29 +160,35 @@ def speech_check(checks):
     return Check(name, VOICES["en"], READY, "FFmpeg verified audible audio from EdgeTTS.")
 
 
-def report(checks, speech=None):
+def report(checks, speech=None, sdk=None, confirmed=()):
     access = [
         ("App sign-in", "Check the App account."),
         ("App model picker", "Inspect the picker separately from the SDK."),
         ("CLI sign-in", "Check the Copilot CLI account."),
-        ("SDK model access", "Approve --list and confirm a returned model ID."),
     ]
-    rows = list(checks.values()) + [Check(name, "—", UNKNOWN, action) for name, action in access]
-    rows.append(speech or Check("EdgeTTS connectivity", "—", UNKNOWN, "Approve a public speech test."))
+    rows = list(checks.values())
+    for name, action in access:
+        rows.append(Check(name, "—", READY, "Confirmed by participant.") if name in confirmed
+                    else Check(name, "—", UNKNOWN, action))
+    sdk = sdk or Check("SDK model access", "—", UNKNOWN, "Approve the model list and confirm a returned ID.")
+    speech = speech or Check("EdgeTTS connectivity", "—", UNKNOWN, "Approve a public speech test.")
+    rows.extend([sdk, speech])
     evidence = {
         "recordedAt": datetime.now(timezone.utc).isoformat(),
         "source": "Local environment check",
         "localChecks": {key: row.status == READY if row.status != UNKNOWN else None
                         for key, row in checks.items()},
         "versions": {key: row.version for key, row in checks.items() if row.version != "—"},
-        "edgeTtsConnectivity": rows[-1].status,
+        "edgeTtsConnectivity": speech.status,
+        "sdkModelAccess": sdk.status,
+        "confirmedModel": sdk.version if sdk.status == READY else None,
     }
     assets = ROOT / "docs/assets"
     styles = (assets / "site.css").read_text(encoding="utf-8").removeprefix('@import url("./fonts.css");')
     moon = (assets / "moon.svg").read_text(encoding="utf-8")
     body = "\n".join(
         f'<tr><th scope="row">{escape(row.name)}</th><td>{escape(row.version)}</td>'
-        f'<td data-status="{row.status}">{row.status}</td><td>{escape(row.action)}</td></tr>'
+        f'<td data-status="{escape(row.status)}">{escape(row.status)}</td><td>{escape(row.action)}</td></tr>'
         for row in rows
     )
     return f"""<!doctype html>

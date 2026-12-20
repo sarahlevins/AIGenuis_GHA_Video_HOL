@@ -8,9 +8,9 @@ description: Run Lab 1 of the video workshop. Check this computer, show a local 
 ## Check the checkout and computer
 
 1. Ask the participant to review the repository source, `.github/github-app.yml` and this skill before deciding whether to trust the project in GitHub Copilot App. Never grant trust or request blanket permission. If trust is declined, stop and offer observation mode.
-2. Work from the repository root. Explain that the first pass runs local version checks and writes only `work/setup.html`. Do not install, download, sign in or call online services during this pass. Never ask for tokens, display credentials or include private paths in the report.
-3. Identify the OS. Use `command -v` on macOS/Linux or `Get-Command` on Windows to check Git, Python (`python3`, `python` or `py -3`), Node.js, npm, Copilot CLI, FFmpeg and ffprobe independently. Skip Windows Store aliases and decline installer prompts. Check for `.venv/bin/python` or `.venv\Scripts\python.exe`. Do not use `npm run doctor` to bootstrap: it requires Node.js, npm and `.venv`.
-4. Prefer the project interpreter, otherwise use a working Python 3.11+ interpreter: `python3 engine/doctor.py --html` (substitute the detected interpreter). Exit 1 means a local check needs attention. Confirm the file was refreshed, even on failure. If the interpreter or report fails, use the fallback below.
+2. Work from the repository root. Explain that the first pass checks local versions and writes `work/setup.html` and `work/setup-state.json`. No installs, downloads, sign-ins or service calls. Never ask for tokens or include private paths in the report.
+3. Run `python3 .github/skills/environment-check/scripts/check.py` (Windows: `py -3 .github/skills/environment-check/scripts/check.py`). Use Python 3.11+ and skip Windows Store aliases. The script prefers the project `.venv` when present. It does not require Node.js to generate a report.
+4. Open the fresh `file://` URL printed by the script even if checks failed. Exit 1 with a new URL means a check needs attention. If there is no new URL, diagnose the failure rather than showing a stale report. Use the fallback only when the script cannot run.
 
 ### Fallback without Python or Node.js
 
@@ -28,14 +28,17 @@ Use the App's file editor to **write** `work/setup.html` from current observatio
    - Node packages: `npm ci`.
    - Missing virtual environment: `python3 -m venv .venv` (Windows: `py -3 -m venv .venv`). Do not overwrite a broken environment without permission.
    - Python packages: `.venv/bin/python -m pip install -r requirements.txt` (Windows: `.venv\Scripts\python.exe -m pip install -r requirements.txt`).
-4. Run only approved steps. Rerun the checks with the project interpreter when available, refresh the viewer and report remaining blockers. If a command fails, explain the error without exposing credentials.
+4. Run only approved steps. Rerun the offline command after changes and refresh the viewer. Running without flags resets earlier access results, not `work/model.txt`. Finish local fixes before testing services. Never reinstall working dependencies.
 
 ## Confirm access and model choice
 
-1. Ask the participant to confirm App sign-in and inspect the App model picker separately. Have them check CLI sign-in through its own account controls. Use browser authorization if needed. Neither an installed CLI nor an App model proves SDK access.
-2. Keep the same checkout for later sessions. Do not reinstall working dependencies or add workshop extensions during setup.
-3. Offer a separate EdgeTTS test. Ask before sending “The Moon orbits Earth.” to the speech service. If approved, run `engine/doctor.py --html --test-speech` with the project Python interpreter, then refresh the viewer. This regenerates the report, verifies the audio with FFmpeg and deletes the test clip. Leave connectivity **Not checked** if skipped. Ask before sending private material.
-4. Explain that `node engine/director.mjs --list` contacts Copilot using CLI authentication. Ask before running it. Later drafts send storyboard text and can consume plan allowance.
-5. Read the returned SDK IDs and names. If `gemini-4-neon` is listed, ask the participant to confirm it or choose another listed ID. Otherwise show the actual returned choices and ask which to use. If the call fails, the list is empty or permission is declined, report the blocker, do not invent choices or treat an old selection as verified, and stop before drafting.
-6. Only after confirmation, use the file editor to write the exact listed ID alone on one line in `work/model.txt` (plain UTF-8, no quotes or JSON). Read it back and verify it matches. For every later director draft or revision, read this file as data and pass the ID as a single `--model` argument. Never execute file contents. If access changes, repeat selection.
-7. Update the access rows in `work/setup.html` with the actual results and confirmed SDK ID, including partial results if blocked. Refresh the viewer. Report the tools and files used. Anyone still blocked at minute 10 can observe the presenter and use labelled examples.
+Append one option at a time to the same `check.py` command. Each action refreshes the report without repeating the other service calls. Refresh the browser canvas after each step. Do not edit the generated files by hand.
+
+| Option | When to use it |
+|---|---|
+| `--confirmed app picker cli` | Ask the participant to check App sign-in, the App model picker and CLI sign-in. Include only the names they confirmed. Skip this command if none are confirmed. |
+| `--list-models` | Ask before contacting Copilot with CLI authentication. `models.py` calls `node engine/director.mjs --list` and returns actual IDs and names. If declined, empty or unsuccessful, report the blocker and stop before drafting. Never rely on a previous model file. |
+| `--select-model ID` | Ask the participant to confirm `gemini-4-neon` if listed or choose another listed ID. If unavailable, show the returned choices. Pass the exact confirmed ID as one argument. The script validates it against the list, writes `work/model.txt` and verifies the saved text offline. |
+| `--test-speech` | Ask separately before sending “The Moon orbits Earth.” to EdgeTTS. FFmpeg checks the returned audio and the temporary clip is deleted. Leave connectivity **Not checked** if skipped. Ask before sending private material. |
+
+Report the actual results, model ID, tools and files used. Model listing does not test a draft. Later drafts may consume plan allowance. Read `work/model.txt` as data and pass its ID as one `--model` argument for every draft or revision. If access changes, repeat selection. Keep the same worktree for later sessions. Anyone still blocked at minute 10 can use the labelled examples.
