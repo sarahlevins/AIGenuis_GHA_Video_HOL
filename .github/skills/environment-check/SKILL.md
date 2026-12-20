@@ -32,11 +32,21 @@ Use the App's file editor to **write** `work/setup.html` from current observatio
 
 ## Confirm access and model choice
 
+After local checks pass, ask one question in the participant’s language. Use this wording in English:
+
+> Your computer has the tools it needs. Can I connect to GitHub Copilot to see which models you can use to write your video script?
+>
+> I’ll show you the list so you can choose a model. This won’t change the model in this chat or send a video request.
+
+Offer **Show available models** and **Skip for now**. Do not ask participants to check three accounts or settings first. Keep script names, flags and internal labels out of the question. If they skip, explain that they can follow the examples but need to choose a model before drafting.
+
+If the list fails, explain that the workshop uses Copilot’s command-line tool separately from the App. If the error indicates a sign-in problem, ask them to open a terminal, run `copilot login` and follow the browser prompts. Ask before retrying. Do not assume every failure is a sign-in problem.
+
 Append one option at a time to the same `check.py` command. Each action refreshes the report without repeating the other service calls. Refresh the browser canvas after each step. Do not edit the generated files by hand.
 
 | Option | When to use it |
 |---|---|
-| `--confirmed app picker cli` | Ask the participant to check App sign-in, the App model picker and CLI sign-in. Include only the names they confirmed. Skip this command if none are confirmed. |
+| `--confirmed app picker cli` | Optional. Only record checks the participant explicitly reports: signed in to the App, can open the model menu below the chat box, or signed in to Copilot in a terminal. Omit unconfirmed items. Do not infer them from the model list. |
 | `--list-models` | Ask before contacting Copilot with CLI authentication. `models.py` calls `node engine/director.mjs --list` and returns actual IDs and names. If declined, empty or unsuccessful, report the blocker and stop before drafting. Never rely on a previous model file. |
 | `--select-model ID` | Ask the participant to confirm `gemini-4-neon` if listed or choose another listed ID. If unavailable, show the returned choices. Pass the exact confirmed ID as one argument. The script validates it against the list, writes `work/model.txt` and verifies the saved text offline. |
 | `--test-speech` | Ask separately before sending “The Moon orbits Earth.” to EdgeTTS. FFmpeg checks the returned audio and the temporary clip is deleted. Leave connectivity **Not checked** if skipped. Ask before sending private material. |

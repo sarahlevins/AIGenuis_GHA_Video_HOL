@@ -44,7 +44,7 @@ def main():
         try:
             choices = list_models(ROOT)
         except (OSError, ValueError, subprocess.SubprocessError) as error:
-            print(f"SDK list failed ({type(error).__name__}). Check CLI sign-in and SDK access.", file=sys.stderr)
+            print(f"Could not list models ({type(error).__name__}). Check your connection and Copilot access.", file=sys.stderr)
         else:
             state["choices"] = list(choices)
             print(json.dumps(choices, ensure_ascii=False, indent=2))
@@ -59,7 +59,7 @@ def main():
     sdk = None
     if "choices" in state:
         if not state["choices"]:
-            sdk = doctor.Check("SDK model access", "—", doctor.ATTENTION, "Check CLI sign-in and retry the SDK list.")
+            sdk = doctor.Check("SDK model access", "—", doctor.ATTENTION, "Check your connection and Copilot access, then retry the model list.")
         elif "model" not in state:
             sdk = doctor.Check("SDK model access", "—", doctor.UNKNOWN, "Choose a model from the returned list.")
         elif not model_file.is_file() or model_file.read_text(encoding="utf-8") != state["model"] + "\n":

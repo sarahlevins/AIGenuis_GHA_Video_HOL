@@ -162,15 +162,15 @@ def speech_check(checks):
 
 def report(checks, speech=None, sdk=None, confirmed=()):
     access = [
-        ("App sign-in", "Check the App account."),
-        ("App model picker", "Inspect the picker separately from the SDK."),
-        ("CLI sign-in", "Check the Copilot CLI account."),
+        ("App sign-in", "Optional: open your profile in the Copilot App to see which account is signed in."),
+        ("App model picker", "Optional: select the model name below the chat box. You don’t need to change it."),
+        ("CLI sign-in", "If Copilot asks you to sign in when listing models, run copilot login in a terminal."),
     ]
     rows = list(checks.values())
     for name, action in access:
         rows.append(Check(name, "—", READY, "Confirmed by participant.") if name in confirmed
                     else Check(name, "—", UNKNOWN, action))
-    sdk = sdk or Check("SDK model access", "—", UNKNOWN, "Approve the model list and confirm a returned ID.")
+    sdk = sdk or Check("SDK model access", "—", UNKNOWN, "Let Copilot list the models available to write your video script, then choose one.")
     speech = speech or Check("EdgeTTS connectivity", "—", UNKNOWN, "Approve a public speech test.")
     rows.extend([sdk, speech])
     evidence = {
