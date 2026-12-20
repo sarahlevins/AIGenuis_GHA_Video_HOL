@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
+.env
+.env.*
+!.env.example
+work/
+docs/ppt/
+*.log

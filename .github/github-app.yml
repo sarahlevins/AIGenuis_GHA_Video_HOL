@@ -1,0 +1,11 @@
+instructions: |
+  Work from the repository root. Keep generated files under work/.
+  Explain commands before requesting approval. Only the user can trust a checkout.
+  Ask before installing software or transmitting private material.
+  Use the Microsoft package proxy in .npmrc and requirements.txt.
+  Only use skills defined in this checkout under .github/skills/ and listed by the App.
+  Never substitute a personal skill or create a skill unless asked.
+  Use the exact confirmed SDK model ID in work/model.txt as one --model argument.
+  If missing or unavailable, ask the user to choose from the SDK list.
+  Never present a sample as newly generated work. Do not reuse YouTube audio.
+  Artemis II is a lunar flyby, not a landing.

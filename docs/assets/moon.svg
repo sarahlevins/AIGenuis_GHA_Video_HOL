@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title">
+<title id="title">Original illustrated lunar horizon with a spacecraft trajectory</title>
+<defs>
+ <radialGradient id="halo"><stop stop-color="#597e9b" stop-opacity=".14"/><stop offset="1" stop-color="#071019" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lunar" cx="30%" cy="25%" r="80%"><stop stop-color="#dddcd2"/><stop offset=".35" stop-color="#9dabae"/><stop offset=".69" stop-color="#4f626d"/><stop offset="1" stop-color="#0b1722"/></radialGradient>
+ <radialGradient id="crater"><stop stop-color="#273b48" stop-opacity=".6"/><stop offset=".75" stop-color="#344b57" stop-opacity=".4"/><stop offset="1" stop-color="#dde3d8" stop-opacity=".1"/></radialGradient>
+ <linearGradient id="shadow"><stop stop-color="#071019" stop-opacity="0"/><stop offset="1" stop-color="#04090f" stop-opacity=".85"/></linearGradient>
+ <clipPath id="disc"><circle cx="385" cy="345" r="220"/></clipPath>
+</defs>
+<circle cx="380" cy="355" r="340" fill="url(#halo)"/>
+<g fill="#c6d9db"><circle cx="110" cy="156" r="1"/><circle cx="592" cy="117" r="1.2"/><circle cx="638" cy="382" r=".8"/><circle cx="257" cy="77" r="1"/><circle cx="94" cy="440" r=".9"/><circle cx="551" cy="608" r="1"/><circle cx="315" cy="631" r=".8"/><circle cx="160" cy="591" r=".7"/><circle cx="663" cy="230" r="1.2"/><circle cx="444" cy="72" r=".7"/><circle cx="700" cy="546" r="1"/><circle cx="72" cy="268" r=".9"/></g>
+<g fill="none" stroke="#718a9a" stroke-width=".6" opacity=".3"><ellipse cx="382" cy="358" rx="300" ry="260" transform="rotate(-27 382 358)"/><ellipse cx="382" cy="358" rx="325" ry="280" transform="rotate(-27 382 358)" stroke-dasharray="2 9"/><path d="M75 354H690M382 60V662" stroke-dasharray="3 7"/></g>
+<circle cx="385" cy="345" r="221" fill="none" stroke="#d7e5df" stroke-opacity=".35"/>
+<circle cx="385" cy="345" r="220" fill="url(#lunar)"/>
+<g clip-path="url(#disc)">
+ <g fill="#344c57" opacity=".28"><ellipse cx="290" cy="257" rx="67" ry="79" transform="rotate(-19 290 257)"/><ellipse cx="412" cy="250" rx="95" ry="53" transform="rotate(32 412 250)"/><ellipse cx="357" cy="354" rx="60" ry="44"/><ellipse cx="460" cy="390" rx="72" ry="80" transform="rotate(35 460 390)"/><ellipse cx="290" cy="445" rx="53" ry="37" transform="rotate(-24 290 445)"/></g>
+ <g fill="url(#crater)" stroke="#d6e0d3" stroke-opacity=".1">
+  <circle cx="255" cy="200" r="28"/><circle cx="349" cy="192" r="12"/><circle cx="429" cy="228" r="36"/><circle cx="325" cy="290" r="20"/><circle cx="242" cy="347" r="41"/><circle cx="363" cy="401" r="28"/><circle cx="442" cy="445" r="42"/><circle cx="326" cy="481" r="17"/><circle cx="508" cy="312" r="25"/><circle cx="208" cy="274" r="13"/><circle cx="480" cy="186" r="14"/><circle cx="390" cy="510" r="29"/><circle cx="530" cy="418" r="19"/><circle cx="300" cy="357" r="9"/><circle cx="400" cy="320" r="14"/><circle cx="290" cy="225" r="7"/><circle cx="354" cy="238" r="8"/><circle cx="267" cy="418" r="11"/>
+ </g>
+ <g stroke="#cdd8ce" stroke-opacity=".16" fill="none" stroke-width=".8"><path d="m363 401-70-100m70 100 72-36m-72 36 38 102m-38-102-100 31m100-31 50-73"/><path d="m442 445 45-52m-45 52 63 17m-63-17 1 77m-1-77-48 54"/></g>
+ <circle cx="435" cy="345" r="245" fill="url(#shadow)"/>
+</g>
+<path d="M131 537C47 411 174 189 482 105" fill="none" stroke="#a2e3cd" stroke-width="1.2" stroke-dasharray="4 7" opacity=".8"/>
+<g transform="translate(145 493) rotate(-35)"><path d="M0-15 7 11 0 7-7 11Z" fill="#ecf1e7"/><path d="m-2 12 2 15 2-15" fill="#f0774f"/></g>
+<circle cx="482" cy="105" r="4" fill="#a2e3cd"/><circle cx="482" cy="105" r="11" fill="none" stroke="#a2e3cd" stroke-opacity=".4"/>
+<g font-family="monospace" font-size="9" letter-spacing="2"><text x="498" y="106" fill="#a2e3cd">LUNAR TRANSFER</text><text x="385" y="617" fill="#94a9b5" text-anchor="middle">384,400 KM / AVERAGE DISTANCE</text><text x="89" y="569" fill="#94a9b5">ILLUSTRATION / NOT TO SCALE</text></g>
+<path d="M147 144h20m-10-10v20M584 548h20m-10-10v20" stroke="#839eaa" stroke-width=".7"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "moonshot-copilot-video-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "doctor": "node tools/python.mjs engine/doctor.py",
+    "plan": "node engine/director.mjs",
+    "render": "node tools/python.mjs engine/render.py"
+  },
+  "dependencies": {
+    "@github/copilot-sdk": "1.0.34",
+    "gsap": "3.14.2",
+    "hyperframes": "0.10.15"
+  }
+}
